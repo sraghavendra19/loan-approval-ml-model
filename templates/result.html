@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container result-card">
+
+    <div class="icon">
+        {% if "Approved" in prediction %}
+            ✅ CONGRAJULATION's
+        {% else %}
+            ❌ SORRY
+        {% endif %}
+    </div>
+
+    <h2>Prediction Result</h2>
+
+    <p class="result-text">
+        {{ prediction }}
+    </p>
+
+    {% if confidence is not none %}
+        <p class="confidence-text">
+            Confidence Level: <strong>{{ confidence }}%</strong>
+        </p>
+    {% endif %}
+
+    <div class="divider"></div>
+
+    <a href="/" class="back-btn">🔙 Check Another Loan</a>
+
+</div>
+
+</body>
+</html>

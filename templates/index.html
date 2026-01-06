@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Approval Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Loan Approval Prediction</h2>
+    <p class="subtitle">
+        Fill in applicant details below to predict loan approval status
+    </p>
+
+    <form action="/predict" method="post">
+
+        <div class="field">
+            <label>No. of Dependents</label>
+            <span class="info">
+                Number of people financially dependent on the applicant (Example: 0, 1, 2)
+            </span>
+            <input type="number" name="dependents" min="0" required>
+        </div>
+
+        <div class="field">
+            <label>Education</label>
+            <span class="info">
+                Highest education qualification of the applicant
+            </span>
+            <select name="education">
+                <option value="1">Graduate</option>
+                <option value="0">Not Graduate</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Self Employed</label>
+            <span class="info">
+                Select Yes if applicant is self-employed or runs a business
+            </span>
+            <select name="self_employed">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Annual Income (₹)</label>
+            <span class="info">
+                Total yearly income before tax (Example: 600000)
+            </span>
+            <input type="number" name="income" required>
+        </div>
+
+        <div class="field">
+            <label>Loan Amount (₹)</label>
+            <span class="info">
+                Amount of loan requested from the bank
+            </span>
+            <input type="number" name="loan_amount" required>
+        </div>
+
+        <div class="field">
+            <label>Loan Term (Months)</label>
+            <span class="info">
+                Duration to repay loan in months (Example: 60)
+            </span>
+            <input type="number" name="loan_term" required>
+        </div>
+
+        <div class="field">
+            <label>CIBIL Score</label>
+            <span class="info">
+                Credit score between 300 and 900 (Higher is better)
+            </span>
+            <input type="number" name="cibil" min="300" max="900" required>
+        </div>
+
+        <div class="field">
+            <label>Residential Asset Value (₹)</label>
+            <span class="info">
+                Market value of house or residential property owned
+            </span>
+            <input type="number" name="residential" required>
+        </div>
+
+        <div class="field">
+            <label>Commercial Asset Value (₹)</label>
+            <span class="info">
+                Value of shops, offices, or commercial properties
+            </span>
+            <input type="number" name="commercial" required>
+        </div>
+
+        <div class="field">
+            <label>Luxury Asset Value (₹)</label>
+            <span class="info">
+                Value of luxury items such as cars, jewelry, etc.
+            </span>
+            <input type="number" name="luxury" required>
+        </div>
+
+        <div class="field">
+            <label>Bank Asset Value (₹)</label>
+            <span class="info">
+                Savings, fixed deposits, and other bank balances
+            </span>
+            <input type="number" name="bank" required>
+        </div>
+
+        <button type="submit">Predict Loan Status</button>
+
+    </form>
+</div>
+
+</body>
+</html>
